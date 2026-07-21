@@ -14,7 +14,7 @@ namespace B13\Akamai\Provider;
 use B13\Akamai\AkamaiClientFactory;
 use B13\Akamai\AkamaiApi;
 use B13\Proxycachemanager\Provider\ProxyProviderInterface;
-use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -31,7 +31,7 @@ class AkamaiProxyProvider implements ProxyProviderInterface
      */
     protected $api;
 
-    public function shouldRequestBeMarkedAsCached(RequestInterface $request): bool
+    public function shouldRequestBeMarkedAsCached(ServerRequestInterface $request): bool
     {
         return true;
     }
@@ -55,10 +55,11 @@ class AkamaiProxyProvider implements ProxyProviderInterface
         $allSites = GeneralUtility::makeInstance(SiteFinder::class)->getAllSites();
         $cpCodeFound = false;
         foreach ($allSites as $site) {
-            $cpCode = $site->getConfiguration()['settings']['cdn']['akamai_cpcode'] ?? null;
+            $cpCode = $site->getSettings()->get('cdn.akamai_cpcode');
             if ($cpCode !== null && !empty($cpCode)) {
-                if ($site->getConfiguration()['settings']['cdn']['akamai_auth_section'] ?? false) {
-                    $api = $this->getAkamaiApi($site->getConfiguration()['cdn']['akamai_auth_section']);
+                $authSection = $site->getSettings()->get('cdn.akamai_auth_section');
+                if ($authSection) {
+                    $api = $this->getAkamaiApi((string)$authSection);
                     if ($api !== null) {
                         $api->invalidateByCpCode((string)$cpCode);
                         $cpCodeFound = true;

@@ -38,7 +38,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  */
 class PurgeCommand extends Command
 {
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->setDescription('Purge Akamai caches')
