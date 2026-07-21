@@ -5,8 +5,8 @@
 	"keywords": ["typo3", "cdn", "akamai", "cache", "purge"],
 	"license": "GPL-2.0-or-later",
     "require": {
-        "php": ">=8.1",
-        "typo3/cms-core": "^11.0 || ^12.0",
+        "php": ">=8.2",
+        "typo3/cms-core": "^13.4 || ^14.0",
         "akamai-open/edgegrid-client": "^2.0"
     },
     "extra": {
@@ -18,7 +18,7 @@
         "b13/proxycachemanager": "Proxy Cache Manager Extension to provide integration into TYPO3s Backend Cache Flush methods"
     },
     "conflict": {
-        "b13/proxycachemanager": "<4.0"
+        "b13/proxycachemanager": "<5.0"
     },
     "autoload": {
         "psr-4": {

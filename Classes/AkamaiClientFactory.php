@@ -26,7 +26,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  */
 class AkamaiClientFactory
 {
-    public static function create(ExtensionConfiguration $extensionConfiguration = null, string $section = 'default'): ?Client
+    public static function create(?ExtensionConfiguration $extensionConfiguration = null, string $section = 'default'): ?Client
     {
         $extensionConfiguration = $extensionConfiguration ?? GeneralUtility::makeInstance(ExtensionConfiguration::class);
         try {
