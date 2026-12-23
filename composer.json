@@ -2,9 +2,9 @@
     "name": "b13/akamai",
     "type": "typo3-cms-extension",
     "description": "Akamai CDN Adapter for purging TYPO3 caches",
-    "homepage": "https://b13.com/typo3-extensions?utm_source=packagist&utm_medium=referral&utm_campaign=akamai",
+    "homepage": "https://b13.com/typo3-extensions/proxycachemanager?utm_source=packagist&utm_medium=referral&utm_campaign=akamai#akamai",
     "support": {
-        "docs": "https://github.com/b13/akamai#readme",
+        "docs": "https://b13.com/typo3-extensions/proxycachemanager?utm_source=packagist&utm_medium=referral&utm_campaign=akamai#akamai",
         "source": "https://github.com/b13/akamai",
         "issues": "https://github.com/b13/akamai/issues"
     },
