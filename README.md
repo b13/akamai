@@ -23,7 +23,7 @@ It is possible to purge a single or multiple URLs
 
 or purge a whole Content Provider by its CP code
 
-    ./vendor/bin/typo3 akamai:purge --url=https://example.com/page1 --url=https://example.com/page2
+    ./vendor/bin/typo3 akamai:purge --cpcode=12345
 
 EXT:akamai chooses the network by determining the TYPO3 Context and only uses the
 production network if TYPO3 Context is set to Production. However, this can be overridden
